@@ -40,6 +40,7 @@ export function NumericInputRenderer({
           min={item.min}
           max={item.max}
           step={item.step}
+          disabled={disabled}
           onChange={(e) =>
             setValue(e.target.value)
           }

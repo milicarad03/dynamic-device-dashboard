@@ -10,6 +10,7 @@ import { LineChartRenderer } from './LineChartRenderer';
 import { TableRenderer } from './TableRenderer';
 import { SwitchRenderer } from './SwitchRenderer';
 import { NumericInputRenderer } from './NumericInputRenderer';
+import { CommandFormRenderer } from './CommandFormRenderer';
 
 export type DashboardRenderer =
   ComponentType<DashboardRendererProps>;
@@ -42,6 +43,10 @@ rendererRegistry.set(
 rendererRegistry.set(
   'numeric-input',
   NumericInputRenderer,
+);
+rendererRegistry.set(
+  'command-form',
+  CommandFormRenderer,
 );
 export function registerDashboardRenderer(
   component: DashboardComponentType,

@@ -4,7 +4,7 @@ import type {
   DashboardCommandHandler,
   DashboardConfig,
 } from '../types/dashboard.types';
-
+import { validateDashboardConfig } from "../validation/dashboardValidation";
 export interface DynamicDeviceDashboardProps {
   deviceId: string;
   config: DashboardConfig;
@@ -12,6 +12,7 @@ export interface DynamicDeviceDashboardProps {
   history?: unknown;
   onCommand?: DashboardCommandHandler;
   disabled?: boolean;
+  schema?: Record<string, any>;
 }
 
 export function DynamicDeviceDashboard({
@@ -20,7 +21,27 @@ export function DynamicDeviceDashboard({
   history,
   onCommand,
   disabled,
+  schema,
 }: DynamicDeviceDashboardProps) {
+
+ const validationError =
+  validateDashboardConfig(config);
+
+if (validationError) {
+    return (
+      <div
+        style={{
+          padding: '16px',
+          border: '1px solid #ef4444',
+          borderRadius: '8px',
+          color: '#ef4444',
+        }}
+      >
+        {validationError}
+      </div>
+    );
+  }
+
   return (
     <div>
       {config.sections.map((section) => (
@@ -65,7 +86,8 @@ export function DynamicDeviceDashboard({
                       gridColumn: `span ${colSpan}`,
                                           }}
                   >
-                    Unsupported component:{' '}
+                    UNKNOWN_RENDERER:
+                    {' '}
                     {item.component}
                   </div>
                 );
@@ -84,6 +106,7 @@ export function DynamicDeviceDashboard({
                     history={history}
                     onCommand={onCommand}
                     disabled={disabled}
+                    schema={schema}
                   />
                                   </div>
               );

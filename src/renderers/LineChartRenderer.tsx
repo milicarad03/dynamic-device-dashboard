@@ -28,7 +28,12 @@ export function LineChartRenderer({
         entry !== null,
     )
     .map((entry) => ({
-      timestamp: String(entry.timestamp ?? ''),
+      timestamp:
+        entry.timestamp
+          ? new Date(
+              String(entry.timestamp),
+            ).toLocaleTimeString()
+          : '',
       value:
         typeof entry[item.bind!] === 'number'
           ? (entry[item.bind!] as number)
@@ -54,8 +59,20 @@ export function LineChartRenderer({
         <ResponsiveContainer>
           <LineChart data={chartData}>
             <XAxis dataKey="timestamp" hide />
-            <YAxis />
-            <Tooltip />
+            <YAxis
+                tickFormatter={(value) =>
+                  item.unit
+                    ? `${value} ${item.unit}`
+                    : String(value)
+                }
+              />
+            <Tooltip
+              formatter={(value) =>
+                item.unit
+                  ? [`${value} ${item.unit}`, item.title]
+                  : [value, item.title]
+              }
+            />
             <Line
               type="monotone"
               dataKey="value"

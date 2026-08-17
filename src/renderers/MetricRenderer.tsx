@@ -20,10 +20,10 @@ export function MetricRenderer({
       <strong>{item.title ?? item.id}</strong>
 
       <div>
-        {value === undefined || value === null
-          ? 'N/A'
-          : String(value)}
-      </div>
+      {value === undefined || value === null
+        ? 'N/A'
+        : `${String(value)}${item.unit ? ` ${item.unit}` : ''}`}
+    </div>
     </div>
   );
 }

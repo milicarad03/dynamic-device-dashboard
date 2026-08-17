@@ -3,7 +3,8 @@ export type BuiltInDashboardComponentType =
   | 'line-chart'
   | 'table'
   | 'numeric-input'
-  | 'switch';
+  | 'switch'
+  | 'command-form';
 
 export type DashboardComponentType =
   | BuiltInDashboardComponentType
@@ -36,6 +37,7 @@ export interface DashboardItem {
   step?: number;
 
   visibleWhen?: DashboardVisibilityCondition;
+  unit?: string;
 }
 
 export interface DashboardSection {
@@ -55,4 +57,6 @@ export interface DashboardRendererProps {
   history?: unknown;
   onCommand?: DashboardCommandHandler;
   disabled?: boolean;
+  schema?: Record<string, any>;
+  
 }
