@@ -1,41 +1,29 @@
-export {
-  DynamicDeviceDashboard,
-} from './components/DynamicDeviceDashboard';
+// Glavna dashboard komponenta i njeni props-i
+export { DynamicDeviceDashboard } from './components/DynamicDeviceDashboard';
+export type { DynamicDeviceDashboardProps } from './components/DynamicDeviceDashboard';
 
-export type {
-  DynamicDeviceDashboardProps,
-} from './components/DynamicDeviceDashboard';
-
+// Registar renderera i funkcije za registraciju
 export {
   rendererRegistry,
   registerDashboardRenderer,
   getDashboardRenderer,
 } from './renderers/rendererRegistry';
 
-export type {
-  DashboardRenderer,
-} from './renderers/rendererRegistry';
+// Bazna apstraktna klasa za kreiranje custom renderera
+export { BaseDashboardRenderer } from './renderers/BaseDashboardRenderer';
 
-export {
-  MetricRenderer,
-} from './renderers/MetricRenderer';
+// Built-in React komponente (za direktno ponovno korišćenje po potrebi)
+export { MetricRenderer } from './renderers/MetricRenderer';
+export { LineChartRenderer } from './renderers/LineChartRenderer';
+export { TableRenderer } from './renderers/TableRenderer';
+export { SwitchRenderer } from './renderers/SwitchRenderer';
+export { NumericInputRenderer } from './renderers/NumericInputRenderer';
+export { CommandFormRenderer } from './renderers/CommandFormRenderer';
 
-export {
-  LineChartRenderer,
-} from './renderers/LineChartRenderer';
+// Built-in Strategije (ValueCardRendererStrategy, LineChartRendererStrategy, itd.)
+export * from './renderers/builtInRenderers';
 
-export {
-  TableRenderer,
-} from './renderers/TableRenderer';
-
-export {
-  SwitchRenderer,
-} from './renderers/SwitchRenderer';
-
-export {
-  NumericInputRenderer,
-} from './renderers/NumericInputRenderer';
-
+// Svi TypeScript tipovi (uključujući novi CustomRendererRegistration)
 export type {
   BuiltInDashboardComponentType,
   DashboardComponentType,
@@ -45,4 +33,5 @@ export type {
   DashboardRendererProps,
   DashboardCommandHandler,
   DashboardVisibilityCondition,
+  CustomRendererRegistration,
 } from './types/dashboard.types';

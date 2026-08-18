@@ -1,19 +1,10 @@
-import { getDashboardRenderer } from "../renderers/rendererRegistry";
-
-import type {
-  DashboardCommandHandler,
-  DashboardConfig,
-} from '../types/dashboard.types';
+import React, { useEffect } from 'react';
+import { getDashboardRenderer, registerDashboardRenderer } from "../renderers/rendererRegistry";
+import type { DynamicDeviceDashboardProps } from '../types/dashboard.types';
 import { validateDashboardConfig } from "../validation/dashboardValidation";
-export interface DynamicDeviceDashboardProps {
-  deviceId: string;
-  config: DashboardConfig;
-  telemetry: Record<string, unknown>;
-  history?: unknown;
-  onCommand?: DashboardCommandHandler;
-  disabled?: boolean;
-  schema?: Record<string, any>;
-}
+import { getThemeStyles } from '../theme/dashboardTheme';
+
+export type { DynamicDeviceDashboardProps };
 
 export function DynamicDeviceDashboard({
   config,
@@ -22,19 +13,31 @@ export function DynamicDeviceDashboard({
   onCommand,
   disabled,
   schema,
+  customRenderers,
+  stylePreset = 'default', // 1. Dodat stylePreset sa podrazumevanom vrednošću
 }: DynamicDeviceDashboardProps) {
+  // Dobavljanje izračunatih stilova na osnovu prosleđenog preset-a
+  const styles = getThemeStyles(stylePreset);
 
- const validationError =
-  validateDashboardConfig(config);
+  useEffect(() => {
+    if (customRenderers && Array.isArray(customRenderers)) {
+      customRenderers.forEach(({ type, renderer }) => {
+        registerDashboardRenderer(type, renderer);
+      });
+    }
+  }, [customRenderers]);
 
-if (validationError) {
+  const validationError = validateDashboardConfig(config);
+
+  if (validationError) {
     return (
       <div
         style={{
           padding: '16px',
           border: '1px solid #ef4444',
-          borderRadius: '8px',
+          borderRadius: styles.borderRadius,
           color: '#ef4444',
+          background: styles.cardBackground,
         }}
       >
         {validationError}
@@ -43,14 +46,28 @@ if (validationError) {
   }
 
   return (
-    <div>
+    <div
+      style={{
+        background: styles.background,
+        color: styles.textPrimary,
+        padding: '16px',
+        borderRadius: styles.borderRadius,
+        transition: 'background 0.3s ease',
+      }}
+    >
       {config.sections.map((section) => (
-        <section
-          key={section.id}
-          style={{ marginBottom: '24px' }}
-        >
+        <section key={section.id} style={{ marginBottom: '24px' }}>
           {section.title && (
-            <h2>{section.title}</h2>
+            <h2
+              style={{
+                color: styles.textPrimary,
+                fontSize: '18px',
+                marginBottom: '16px',
+                fontWeight: 600,
+              }}
+            >
+              {section.title}
+            </h2>
           )}
 
           <div
@@ -61,54 +78,68 @@ if (validationError) {
             }}
           >
             {section.items.map((item) => {
-                if (item.visibleWhen) {
+              if (item.visibleWhen) {
                 const currentValue = telemetry[item.visibleWhen.bind];
-                if ( currentValue !== item.visibleWhen.equals) {
-                return null;
+                if (currentValue !== item.visibleWhen.equals) {
+                  return null;
                 }
+              }
 
-                }
-              const Renderer =
-                getDashboardRenderer(
-                  item.component,
-                );
-
+              const rendererStrategy = getDashboardRenderer(item.component);
               const colSpan = Math.min(
                 Math.max(item.colSpan ?? 1, 1),
                 section.columns,
               );
 
-              if (!Renderer) {
+              if (!rendererStrategy) {
                 return (
                   <div
                     key={item.id}
                     style={{
                       gridColumn: `span ${colSpan}`,
-                                          }}
+                      padding: '12px',
+                      background: styles.cardBackground,
+                      border: styles.cardBorder,
+                      borderRadius: styles.borderRadius,
+                      color: styles.textMuted,
+                    }}
                   >
-                    UNKNOWN_RENDERER:
-                    {' '}
-                    {item.component}
+                    UNKNOWN_RENDERER: {item.component}
+                  </div>
+                );
+              }
+
+              const strategyError = rendererStrategy.validate(item);
+              if (strategyError) {
+                return (
+                  <div
+                    key={item.id}
+                    style={{
+                      gridColumn: `span ${colSpan}`,
+                      padding: '12px',
+                      background: styles.cardBackground,
+                      border: '1px solid #ef4444',
+                      borderRadius: styles.borderRadius,
+                      color: '#ef4444',
+                    }}
+                  >
+                    RENDERER_CONFIG_ERROR: {strategyError}
                   </div>
                 );
               }
 
               return (
-                <div
-                  key={item.id}
-                  style={{
-                    gridColumn: `span ${colSpan}`,
-                  }}
-                >
-                  <Renderer
-                    item={item}
-                    telemetry={telemetry}
-                    history={history}
-                    onCommand={onCommand}
-                    disabled={disabled}
-                    schema={schema}
-                  />
-                                  </div>
+                <div key={item.id} style={{ gridColumn: `span ${colSpan}` }}>
+                  {rendererStrategy.render({
+                    item,
+                    telemetry,
+                    history,
+                    onCommand,
+                    disabled,
+                    schema,
+                    stylePreset, // 2. Prosleđivanje stylePreset-a u render strategiju
+                  })}
+                </div>
               );
             })}
           </div>
@@ -117,4 +148,3 @@ if (validationError) {
     </div>
   );
 }
-  

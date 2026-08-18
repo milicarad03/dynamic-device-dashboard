@@ -1,63 +1,78 @@
-import type { ComponentType } from 'react';
+import React, { ComponentType } from 'react';
+import type { DashboardComponentType, DashboardRendererProps } from '../types/dashboard.types';
+import { BaseDashboardRenderer } from './BaseDashboardRenderer';
+import {
+  ValueCardRendererStrategy,
+  LineChartRendererStrategy,
+  TableRendererStrategy,
+  SwitchRendererStrategy,
+  NumericInputRendererStrategy,
+  CommandFormRendererStrategy,
+} from './builtInRenderers';
 
-import type {
-  DashboardComponentType,
-  DashboardRendererProps,
-} from '../types/dashboard.types';
+class FunctionalComponentRendererWrapper extends BaseDashboardRenderer {
+  readonly type: string;
+  private Component: ComponentType<DashboardRendererProps>;
 
-import { MetricRenderer } from './MetricRenderer';
-import { LineChartRenderer } from './LineChartRenderer';
-import { TableRenderer } from './TableRenderer';
-import { SwitchRenderer } from './SwitchRenderer';
-import { NumericInputRenderer } from './NumericInputRenderer';
-import { CommandFormRenderer } from './CommandFormRenderer';
+  constructor(type: string, Component: ComponentType<DashboardRendererProps>) {
+    super();
+    this.type = type;
+    this.Component = Component;
+  }
 
-export type DashboardRenderer =
-  ComponentType<DashboardRendererProps>;
+  render(props: DashboardRendererProps) {
+    return React.createElement(this.Component, props);
+  }
+}
 
-const rendererRegistry = new Map<
-  DashboardComponentType,
-  DashboardRenderer
->();
+const rendererRegistry = new Map<DashboardComponentType, BaseDashboardRenderer>();
 
-rendererRegistry.set(
-  'value-card',
-  MetricRenderer,
-);
+function registerDefaults() {
+  const defaults: BaseDashboardRenderer[] = [
+    new ValueCardRendererStrategy(),
+    new LineChartRendererStrategy(),
+    new TableRendererStrategy(),
+    new SwitchRendererStrategy(),
+    new NumericInputRendererStrategy(),
+    new CommandFormRendererStrategy(),
+  ];
 
-rendererRegistry.set(
-  'line-chart',
-  LineChartRenderer,
-);
+  defaults.forEach((strategy) => {
+    rendererRegistry.set(strategy.type, strategy);
+  });
+}
 
-rendererRegistry.set(
-  'table',
-  TableRenderer,
-);
+registerDefaults();
 
-rendererRegistry.set(
-  'switch',
-  SwitchRenderer,
-);
-
-rendererRegistry.set(
-  'numeric-input',
-  NumericInputRenderer,
-);
-rendererRegistry.set(
-  'command-form',
-  CommandFormRenderer,
-);
 export function registerDashboardRenderer(
   component: DashboardComponentType,
-  renderer: DashboardRenderer,
+  renderer: BaseDashboardRenderer | ComponentType<DashboardRendererProps>,
 ): void {
-  rendererRegistry.set(component, renderer);
+  if (!renderer) {
+    throw new Error(`CUSTOM_RENDERER_ERROR: Renderer for "${component}" cannot be null or undefined.`);
+  }
+
+  if (renderer instanceof BaseDashboardRenderer) {
+    if (typeof renderer.render !== 'function') {
+      throw new Error(`CUSTOM_RENDERER_ERROR: Strategy for "${component}" must implement a render() method.`);
+    }
+    if (typeof renderer.validate !== 'function') {
+      throw new Error(`CUSTOM_RENDERER_ERROR: Strategy for "${component}" must implement a validate() method.`);
+    }
+    rendererRegistry.set(component, renderer);
+  } else if (typeof renderer === 'function' || typeof renderer === 'object') {
+    rendererRegistry.set(
+      component,
+      new FunctionalComponentRendererWrapper(component, renderer),
+    );
+  } else {
+    throw new Error(`CUSTOM_RENDERER_ERROR: Invalid renderer provided for "${component}".`);
+  }
 }
 
 export function getDashboardRenderer(
   component: DashboardComponentType,
-): DashboardRenderer | undefined {
+): BaseDashboardRenderer | undefined {
   return rendererRegistry.get(component);
 }
 
