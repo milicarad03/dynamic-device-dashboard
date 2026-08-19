@@ -58,7 +58,7 @@ export function CommandFormRenderer({
   const renderField = (name: string, field: any, path = name): React.ReactNode => {
     if (field.enum) {
       return (
-        <div key={path} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <div key={path} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--theme-space-sm, 6px)' }}>
           <label style={{ fontSize: '12px', fontWeight: 500, color: styles.textSecondary }}>{name}</label>
           <select
             disabled={disabled}
@@ -66,11 +66,12 @@ export function CommandFormRenderer({
             onChange={(e) => updateField(path, e.target.value)}
             style={{
               padding: '8px 12px',
-              borderRadius: '8px',
+              borderRadius: styles.borderRadius || 'var(--theme-radius, 8px)',
               background: styles.inputBg,
               border: styles.inputBorder,
               color: styles.inputColor,
               outline: 'none',
+              fontFamily: 'inherit',
             }}
           >
             {field.enum.map((value: string) => (
@@ -83,7 +84,7 @@ export function CommandFormRenderer({
 
     if (field.type === 'number' || field.type === 'integer') {
       return (
-        <div key={path} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+        <div key={path} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--theme-space-sm, 6px)' }}>
           <label style={{ fontSize: '12px', fontWeight: 500, color: styles.textSecondary }}>{name}</label>
           <input
             type="number"
@@ -96,11 +97,36 @@ export function CommandFormRenderer({
             }
             style={{
               padding: '8px 12px',
-              borderRadius: '8px',
+              borderRadius: styles.borderRadius || 'var(--theme-radius, 8px)',
               background: styles.inputBg,
               border: styles.inputBorder,
               color: styles.inputColor,
               outline: 'none',
+              fontFamily: 'inherit',
+            }}
+          />
+        </div>
+      );
+    }
+
+    // Dodato da ne fali obican string input ukoliko se pojavi u šemi
+    if (field.type === 'string' || !field.type) {
+      return (
+        <div key={path} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--theme-space-sm, 6px)' }}>
+          <label style={{ fontSize: '12px', fontWeight: 500, color: styles.textSecondary }}>{name}</label>
+          <input
+            type="text"
+            disabled={disabled}
+            value={getByPath(formData, path) ?? ''}
+            onChange={(e) => updateField(path, e.target.value)}
+            style={{
+              padding: '8px 12px',
+              borderRadius: styles.borderRadius || 'var(--theme-radius, 8px)',
+              background: styles.inputBg,
+              border: styles.inputBorder,
+              color: styles.inputColor,
+              outline: 'none',
+              fontFamily: 'inherit',
             }}
           />
         </div>
@@ -112,12 +138,12 @@ export function CommandFormRenderer({
         <fieldset
           key={path}
           style={{
-            padding: '12px',
-            borderRadius: '8px',
+            padding: 'var(--theme-space-md, 12px)',
+            borderRadius: styles.borderRadius || 'var(--theme-radius, 8px)',
             border: styles.inputBorder,
             display: 'flex',
             flexDirection: 'column',
-            gap: '12px',
+            gap: 'var(--theme-space-md, 12px)',
           }}
         >
           <legend style={{ fontSize: '12px', color: styles.primaryColor, padding: '0 6px' }}>{name}</legend>
@@ -134,18 +160,19 @@ export function CommandFormRenderer({
   return (
     <div
       style={{
-        padding: '16px',
+        padding: 'var(--theme-space-md, 16px)',
         borderRadius: styles.borderRadius,
         background: styles.cardBackground,
         border: styles.cardBorder,
         boxShadow: styles.cardShadow,
         backdropFilter: styles.backdropFilter,
         color: styles.textPrimary,
+        fontFamily: 'inherit',
       }}
     >
       <strong style={{ fontSize: '14px', fontWeight: 600 }}>{item.title ?? item.id}</strong>
 
-      <div style={{ marginTop: '14px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <div style={{ marginTop: 'var(--theme-space-md, 14px)', display: 'flex', flexDirection: 'column', gap: 'var(--theme-space-md, 12px)' }}>
         {fields.map(([name, field]) => renderField(name, field))}
 
         <button
@@ -153,16 +180,17 @@ export function CommandFormRenderer({
           disabled={disabled}
           onClick={() => onCommand?.(item.command!, formData)}
           style={{
-            marginTop: '8px',
-            padding: '10px 16px',
-            borderRadius: '8px',
+            marginTop: 'var(--theme-space-sm, 8px)',
+            padding: 'var(--theme-btn-padding, 10px 16px)',
+            borderRadius: styles.borderRadius || 'var(--theme-radius, 8px)',
             border: 'none',
             background: styles.primaryColor,
             color: '#ffffff',
             fontWeight: 600,
             cursor: disabled ? 'not-allowed' : 'pointer',
             opacity: disabled ? 0.5 : 1,
-            transition: 'background 0.2s ease',
+            transition: 'all 0.2s ease',
+            fontFamily: 'inherit',
           }}
         >
           Apply Command

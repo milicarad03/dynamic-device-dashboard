@@ -1,23 +1,32 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import cssInjectedByJsPlugin from 'vite-plugin-css-injected-by-js';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), cssInjectedByJsPlugin()],
 
   build: {
     lib: {
-      entry: 'src/index.ts',
+      // 1. Definišemo više ulaznih tačaka koje odgovaraju package.json eksportima
+      entry: {
+        index: 'src/index.ts',
+        'renderers/rendererRegistry': 'src/renderers/rendererRegistry.tsx',
+        'renderers/builtInRenderers': 'src/renderers/builtInRenderers.ts',
+      },
       formats: ['es'],
-      fileName: 'index',
     },
 
     rollupOptions: {
-     external: [
+      external: [
         'react',
         'react-dom',
         'react/jsx-runtime',
         'recharts',
-    ],
+      ],
+      output: {
+        // 2. Osiguravamo da izlazni fajlovi prate tačnu strukturu putanja
+        entryFileNames: '[name].js',
+      },
     },
   },
 });

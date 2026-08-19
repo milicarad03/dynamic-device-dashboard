@@ -10,7 +10,7 @@ export function TableRenderer({
   const styles = getThemeStyles(themeMode);
 
   // Normalizacija podataka
-  const directArray = item.bind ? telemetry[item.bind] : undefined;
+  const directArray = item.bind ? telemetry?.[item.bind] : undefined;
   const isTupleArray =
     Array.isArray(directArray) && directArray.every((entry) => Array.isArray(entry) && entry.length >= 2);
 
@@ -35,29 +35,49 @@ export function TableRenderer({
 
   return (
     <div
+      className="dashboard-card"
       style={{
         padding: '16px',
-        borderRadius: styles.borderRadius,
-        background: styles.cardBackground,
-        border: styles.cardBorder,
-        boxShadow: styles.cardShadow,
-        backdropFilter: styles.backdropFilter,
-        color: styles.textPrimary,
+        borderRadius: styles.borderRadius || 'var(--theme-radius, 12px)',
+        background: styles.cardBackground || 'var(--theme-card-bg, #1e1e24)',
+        border: styles.cardBorder || 'var(--theme-card-border, 1px solid #333)',
+        boxShadow: styles.cardShadow || 'none',
+        backdropFilter: styles.backdropFilter || 'none',
+        color: styles.textPrimary || '#fff',
+        fontFamily: 'inherit',
+        boxSizing: 'border-box',
       }}
     >
-      <strong style={{ fontSize: '14px', fontWeight: 600, display: 'block', marginBottom: '12px' }}>
+      <strong
+        style={{
+          fontSize: '14px',
+          fontWeight: 600,
+          display: 'block',
+          marginBottom: 'var(--theme-space-md, 12px)',
+          color: styles.textPrimary || '#fff',
+        }}
+      >
         {item.title ?? item.id}
       </strong>
 
       {rowsToDisplay.length === 0 ? (
-        <div style={{ color: styles.textMuted, fontSize: '13px' }}>No table data available</div>
+        <div style={{ color: styles.textMuted || 'var(--theme-text-muted, #888)', fontSize: '13px' }}>
+          Nema dostupnih podataka u tabeli
+        </div>
       ) : (
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
             <thead>
-              <tr style={{ background: styles.tableHeaderBg, borderBottom: styles.cardBorder }}>
-                <th style={{ padding: '8px 12px', color: styles.textSecondary, fontWeight: 500 }}>Timestamp</th>
-                <th style={{ padding: '8px 12px', color: styles.textSecondary, fontWeight: 500 }}>
+              <tr
+                style={{
+                  background: styles.inputBg || 'var(--theme-input-bg, rgba(0,0,0,0.2))',
+                  borderBottom: styles.cardBorder || 'var(--theme-card-border, 1px solid #333)',
+                }}
+              >
+                <th style={{ padding: '8px 12px', color: styles.textSecondary || '#aaa', fontWeight: 500 }}>
+                  Timestamp
+                </th>
+                <th style={{ padding: '8px 12px', color: styles.textSecondary || '#aaa', fontWeight: 500 }}>
                   {item.bind ?? 'Value'} {item.unit ? `(${item.unit})` : ''}
                 </th>
               </tr>
@@ -67,14 +87,29 @@ export function TableRenderer({
                 <tr
                   key={idx}
                   style={{
-                    borderBottom: idx < rowsToDisplay.length - 1 ? styles.cardBorder : 'none',
+                    borderBottom: idx < rowsToDisplay.length - 1 ? (styles.cardBorder || '1px solid #333') : 'none',
                     transition: 'background 0.15s ease',
                   }}
                 >
-                  <td style={{ padding: '8px 12px', color: styles.textSecondary }}>
+                  <td
+                    style={{
+                      padding: '8px 12px',
+                      color: styles.textSecondary || '#aaa',
+                      fontVariantNumeric: 'tabular-nums',
+                      fontFeatureSettings: '"tnum"',
+                    }}
+                  >
                     {row.timestamp ? new Date(row.timestamp).toLocaleString() : '-'}
                   </td>
-                  <td style={{ padding: '8px 12px', fontWeight: 500 }}>
+                  <td
+                    style={{
+                      padding: '8px 12px',
+                      fontWeight: 600,
+                      color: styles.textPrimary || '#fff',
+                      fontVariantNumeric: 'tabular-nums',
+                      fontFeatureSettings: '"tnum"',
+                    }}
+                  >
                     {row.value !== undefined && row.value !== null ? `${row.value}` : 'N/A'}
                   </td>
                 </tr>

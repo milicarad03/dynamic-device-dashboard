@@ -5,14 +5,24 @@
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-    "files": [
+  "files": [
     "dist"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    }
+    },
+    "./registry": {
+      "types": "./dist/renderers/rendererRegistry.d.ts",
+      "import": "./dist/renderers/rendererRegistry.js"
+    },
+    "./built-in": {
+      "types": "./dist/renderers/builtInRenderers.d.ts",
+      "import": "./dist/renderers/builtInRenderers.js"
+    },
+    "./dist/index.css": "./dist/index.css",
+    "./style.css": "./dist/index.css"
   },
   "scripts": {
     "build": "vite build && tsc --emitDeclarationOnly",
@@ -25,7 +35,8 @@
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "typescript": "^5.8.3",
-    "vite": "^8.2.1"
+    "vite": "^8.2.1",
+    "vite-plugin-css-injected-by-js": "^5.0.2"
   },
   "peerDependencies": {
     "react": "^19.0.0",

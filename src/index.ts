@@ -1,18 +1,13 @@
-// Glavna dashboard komponenta i njeni props-i
+// src/index.ts
+
+// 1. Uvoz CSS-a za automatsku injekciju
+import './app.css';
+
+// 2. Glavna dashboard komponenta
 export { DynamicDeviceDashboard } from './components/DynamicDeviceDashboard';
 export type { DynamicDeviceDashboardProps } from './components/DynamicDeviceDashboard';
 
-// Registar renderera i funkcije za registraciju
-export {
-  rendererRegistry,
-  registerDashboardRenderer,
-  getDashboardRenderer,
-} from './renderers/rendererRegistry';
-
-// Bazna apstraktna klasa za kreiranje custom renderera
-export { BaseDashboardRenderer } from './renderers/BaseDashboardRenderer';
-
-// Built-in React komponente (za direktno ponovno korišćenje po potrebi)
+// 3. Built-in React komponente
 export { MetricRenderer } from './renderers/MetricRenderer';
 export { LineChartRenderer } from './renderers/LineChartRenderer';
 export { TableRenderer } from './renderers/TableRenderer';
@@ -20,10 +15,8 @@ export { SwitchRenderer } from './renderers/SwitchRenderer';
 export { NumericInputRenderer } from './renderers/NumericInputRenderer';
 export { CommandFormRenderer } from './renderers/CommandFormRenderer';
 
-// Built-in Strategije (ValueCardRendererStrategy, LineChartRendererStrategy, itd.)
-export * from './renderers/builtInRenderers';
+// 4. Izvoz SVIH tipova kao TYPE (TypeScript ih briše iz builda, pa ne smetaju Vite-u)
 
-// Svi TypeScript tipovi (uključujući novi CustomRendererRegistration)
 export type {
   BuiltInDashboardComponentType,
   DashboardComponentType,
@@ -35,3 +28,4 @@ export type {
   DashboardVisibilityCondition,
   CustomRendererRegistration,
 } from './types/dashboard.types';
+export { BaseDashboardRenderer } from './renderers/BaseDashboardRenderer';

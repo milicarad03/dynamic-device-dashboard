@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import type { BaseDashboardRenderer } from '../renderers/BaseDashboardRenderer';
-
+import type { ThemeMode } from '../theme/dashboardTheme';
 export type BuiltInDashboardComponentType =
   | 'value-card'
   | 'line-chart'
@@ -9,7 +9,7 @@ export type BuiltInDashboardComponentType =
   | 'switch'
   | 'command-form';
 
-export type StylePreset = 'default' | 'compact' | 'modern';
+
 
 export type DashboardComponentType =
   | BuiltInDashboardComponentType
@@ -63,7 +63,7 @@ export interface DashboardRendererProps {
   onCommand?: DashboardCommandHandler;
   disabled?: boolean;
   schema?: Record<string, any>;
-  stylePreset?: StylePreset; 
+  stylePreset?: ThemeMode; 
 }
 
 export interface CustomRendererRegistration {
@@ -80,5 +80,5 @@ export interface DynamicDeviceDashboardProps {
   disabled?: boolean;
   schema?: Record<string, any>;
   customRenderers?: CustomRendererRegistration[];
-  stylePreset?: StylePreset; 
+  stylePreset?: ThemeMode; 
 }
