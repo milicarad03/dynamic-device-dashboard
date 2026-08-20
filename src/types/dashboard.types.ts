@@ -43,6 +43,8 @@ export interface DashboardItem {
 
   visibleWhen?: DashboardVisibilityCondition;
   unit?: string;
+  onValue?: unknown;
+  offValue?: unknown;
 }
 
 export interface DashboardSection {

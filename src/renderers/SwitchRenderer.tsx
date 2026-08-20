@@ -9,12 +9,41 @@ export function SwitchRenderer({
   themeMode = 'dark',
 }: DashboardRendererProps & { themeMode?: ThemeMode }) {
   const styles = getThemeStyles(themeMode);
-  const currentValue = item.bind !== undefined ? Boolean(telemetry?.[item.bind]) : false;
+  //const currentValue = item.bind !== undefined ? Boolean(telemetry?.[item.bind]) : false;
+  const rawValue =
+  item.bind !== undefined
+    ? telemetry?.[item.bind]
+    : undefined;
 
-  const handleToggle = () => {
+const currentValue =
+  item.onValue !== undefined
+    ? rawValue === item.onValue
+    : Boolean(rawValue);
+ /* const handleToggle = () => {
     if (!onCommand || !item.command || !item.commandField) return;
     onCommand(item.command, { [item.commandField]: !currentValue });
-  };
+  };*/
+  const handleToggle = () => {
+  if (
+    !onCommand ||
+    !item.command ||
+    !item.commandField
+  ) {
+    return;
+  }
+
+  const nextValue =
+  currentValue
+    ? item.offValue ?? false
+    : item.onValue ?? true;
+  onCommand(
+    item.command,
+    {
+      [item.commandField]:
+        nextValue,
+    },
+  );
+};
 
   return (
     <div
