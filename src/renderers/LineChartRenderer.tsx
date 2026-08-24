@@ -25,9 +25,10 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
   item,
   telemetry,
   history,
-  themeMode = 'dark',
+  stylePreset = 'dark',
+  themeMode,
 }) => {
-  const styles = getThemeStyles(themeMode);
+  const styles = getThemeStyles(themeMode ?? stylePreset);
   const [selectedRange, setSelectedRange] = useState<TimeRangeOption>('ALL');
 
   // Stanja za indeksni zoom
@@ -132,7 +133,26 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
     setRefAreaRight(null);
   };
 
-  if (chartData.length === 0) return <div style={{ color: styles.textMuted, padding: '16px', textAlign: 'center', fontSize: '13px' }}>No data</div>;
+  if (chartData.length === 0) {
+    return (
+      <div
+        className="dashboard-card"
+        style={{
+          minHeight: 160,
+          display: 'grid',
+          placeItems: 'center',
+          padding: '16px',
+          borderRadius: styles.borderRadius,
+          border: styles.cardBorder,
+          color: styles.textMuted,
+          background: styles.cardBackground,
+          fontSize: '13px',
+        }}
+      >
+        No data
+      </div>
+    );
+  }
 
   const gradientId = `grad-${item.id || bindKey}`;
   const isZoomed = zoomIndex !== null || selectedRange !== 'ALL';
@@ -143,7 +163,7 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
     : chartData;
 
   return (
-    <div style={{
+    <div className="dashboard-card" style={{
       width: '100%', height: '100%', padding: '16px', borderRadius: styles.borderRadius,
       background: styles.cardBackground, border: styles.cardBorder, color: styles.textPrimary,
       display: 'flex', flexDirection: 'column', boxSizing: 'border-box', overflow: 'hidden',
@@ -189,12 +209,7 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
         </div>
       </div>
 
-      <div style={{ fontSize: '10px', color: styles.textMuted, marginBottom: '4px', fontStyle: 'italic' }}>
-        💡 Click and drag across the chart to zoom in
-      </div>
-
-      {/* Chart Kontejner */}
-      <div style={{ flex: '1 1 0%', minHeight: 180, width: '100%' }}>
+      <div style={{ flex: '1 1 0%', minHeight: 210, width: '100%' }}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
             data={displayedData} // Prosleđen prikaz za zoom!

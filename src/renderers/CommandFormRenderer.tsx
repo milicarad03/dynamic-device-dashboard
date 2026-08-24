@@ -38,9 +38,10 @@ export function CommandFormRenderer({
   schema,
   onCommand,
   disabled,
-  themeMode = 'dark',
+  stylePreset = 'dark',
+  themeMode,
 }: DashboardRendererProps & { themeMode?: ThemeMode }) {
-  const styles = getThemeStyles(themeMode);
+  const styles = getThemeStyles(themeMode ?? stylePreset);
 
   const commandSchema = schema?.commands?.[item.command ?? '']?.payload;
   const initialData = useMemo(() => buildInitialData(commandSchema), [commandSchema]);
@@ -159,6 +160,7 @@ export function CommandFormRenderer({
 
   return (
     <div
+      className="dashboard-card dashboard-card--command"
       style={{
         padding: 'var(--theme-space-md, 16px)',
         borderRadius: styles.borderRadius,
@@ -177,6 +179,7 @@ export function CommandFormRenderer({
 
         <button
           type="button"
+          className="dashboard-primary-button"
           disabled={disabled}
           onClick={() => onCommand?.(item.command!, formData)}
           style={{
@@ -189,7 +192,6 @@ export function CommandFormRenderer({
             fontWeight: 600,
             cursor: disabled ? 'not-allowed' : 'pointer',
             opacity: disabled ? 0.5 : 1,
-            transition: 'all 0.2s ease',
             fontFamily: 'inherit',
           }}
         >

@@ -6,9 +6,10 @@ export function SwitchRenderer({
   telemetry,
   onCommand,
   disabled,
-  themeMode = 'dark',
+  stylePreset = 'dark',
+  themeMode,
 }: DashboardRendererProps & { themeMode?: ThemeMode }) {
-  const styles = getThemeStyles(themeMode);
+  const styles = getThemeStyles(themeMode ?? stylePreset);
   //const currentValue = item.bind !== undefined ? Boolean(telemetry?.[item.bind]) : false;
   const rawValue =
   item.bind !== undefined

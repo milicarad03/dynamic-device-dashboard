@@ -5,9 +5,10 @@ export function TableRenderer({
   item,
   telemetry,
   history,
-  themeMode = 'dark',
+  stylePreset = 'dark',
+  themeMode,
 }: DashboardRendererProps & { themeMode?: ThemeMode }) {
-  const styles = getThemeStyles(themeMode);
+  const styles = getThemeStyles(themeMode ?? stylePreset);
 
   // Normalizacija podataka
   const directArray = item.bind ? telemetry?.[item.bind] : undefined;
@@ -62,7 +63,7 @@ export function TableRenderer({
 
       {rowsToDisplay.length === 0 ? (
         <div style={{ color: styles.textMuted || 'var(--theme-text-muted, #888)', fontSize: '13px' }}>
-          Nema dostupnih podataka u tabeli
+          No telemetry recorded
         </div>
       ) : (
         <div style={{ overflowX: 'auto' }}>

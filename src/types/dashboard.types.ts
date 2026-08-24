@@ -81,6 +81,7 @@ export interface DynamicDeviceDashboardProps {
   onCommand?: DashboardCommandHandler;
   disabled?: boolean;
   schema?: Record<string, any>;
+  availableBindings?: readonly string[];
   customRenderers?: CustomRendererRegistration[];
   stylePreset?: ThemeMode; 
 }

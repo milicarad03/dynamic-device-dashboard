@@ -6,9 +6,10 @@ export function NumericInputRenderer({
   item,
   onCommand,
   disabled,
-  themeMode = 'dark',
+  stylePreset = 'dark',
+  themeMode,
 }: DashboardRendererProps & { themeMode?: ThemeMode }) {
-  const styles = getThemeStyles(themeMode);
+  const styles = getThemeStyles(themeMode ?? stylePreset);
   const [value, setValue] = useState('');
   const handleSubmit = () => {
     if (!onCommand || !item.command || !item.commandField) {
@@ -80,7 +81,7 @@ export function NumericInputRenderer({
           step={item.step}
           disabled={disabled}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Unesi vrednost..."
+          placeholder="Enter value"
           style={{
             flex: 1,
             padding: '8px 12px',

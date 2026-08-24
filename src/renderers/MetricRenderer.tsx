@@ -4,9 +4,10 @@ import { getThemeStyles, type ThemeMode } from '../theme/dashboardTheme';
 export function MetricRenderer({
   item,
   telemetry,
-  themeMode = 'dark',
+  stylePreset = 'dark',
+  themeMode,
 }: DashboardRendererProps & { themeMode?: ThemeMode }) {
-  const styles = getThemeStyles(themeMode);
+  const styles = getThemeStyles(themeMode ?? stylePreset);
   const value = item.bind ? telemetry?.[item.bind] : undefined;
   const hasValue = value !== undefined && value !== null;
 
@@ -14,7 +15,7 @@ export function MetricRenderer({
     <div
       className="dashboard-card"
       style={{
-        padding: '16px',
+        padding: '15px',
         borderRadius: styles.borderRadius || 'var(--theme-radius, 12px)',
         background: styles.cardBackground || 'var(--theme-card-bg, #1e1e24)',
         border: styles.cardBorder || 'var(--theme-card-border, 1px solid #333)',
@@ -39,8 +40,7 @@ export function MetricRenderer({
             fontSize: '12px',
             fontWeight: 600,
             color: styles.textSecondary || '#aaa',
-            textTransform: 'uppercase',
-            letterSpacing: '0.5px',
+            letterSpacing: '0',
           }}
         >
           {item.title ?? item.id}
@@ -63,7 +63,7 @@ export function MetricRenderer({
                 fontSize: '10px',
                 fontWeight: 700,
                 color: styles.textSecondary || '#aaa',
-                letterSpacing: '0.5px',
+                letterSpacing: '0',
               }}
             >
               LIVE
@@ -75,9 +75,9 @@ export function MetricRenderer({
       {/* Vrednost sa tabular-nums */}
       <div
         style={{
-          fontSize: '28px',
-          fontWeight: 700,
-          color: styles.primaryColor || '#3b82f6',
+          fontSize: '24px',
+          fontWeight: 680,
+          color: styles.textPrimary || '#e6edf3',
           fontVariantNumeric: 'tabular-nums',
           fontFeatureSettings: '"tnum"',
           lineHeight: 1.2,
