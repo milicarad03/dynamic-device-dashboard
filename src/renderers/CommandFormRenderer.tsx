@@ -83,10 +83,21 @@ export function CommandFormRenderer({
       );
     }
 
-    if (field.type === 'number' || field.type === 'integer') {
+   if (field.type === 'number' || field.type === 'integer') {
+      const hasMin = typeof field.minimum === 'number';
+      const hasMax = typeof field.maximum === 'number';
+
       return (
         <div key={path} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--theme-space-sm, 6px)' }}>
-          <label style={{ fontSize: '12px', fontWeight: 500, color: styles.textSecondary }}>{name}</label>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <label style={{ fontSize: '12px', fontWeight: 500, color: styles.textSecondary }}>{name}</label>
+            {/* Prikaz opsega u zaglavlju labele */}
+            {(hasMin || hasMax) && (
+              <span style={{ fontSize: '10px', color: styles.textSecondary, opacity: 0.7 }}>
+                {hasMin && hasMax ? `(${field.minimum} - ${field.maximum})` : hasMin ? `(min: ${field.minimum})` : `(max: ${field.maximum})`}
+              </span>
+            )}
+          </div>
           <input
             type="number"
             disabled={disabled}

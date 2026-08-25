@@ -64,13 +64,21 @@ describe('NumericInputRenderer', () => {
         />,
       );
 
-      fireEvent.change(screen.getByRole('spinbutton'), {
+      const input = screen.getByRole('spinbutton');
+      const sendButton = screen.getByRole('button', { name: 'Send' }) as HTMLButtonElement;
+
+      fireEvent.change(input, {
         target: { value },
       });
-      fireEvent.click(
-        screen.getByRole('button', { name: 'Send' }),
-      );
 
+      // 1. Proveravamo da li tekst greške postoji na ekranu (getByText automatski baca grešku ako element ne postoji)
+      expect(screen.getByText(/Value is out of range/i)).toBeTruthy();
+
+      // 2. Proveravamo da li je dugme onemogućeno preko nativnog DOM svojstva (.disabled)
+      expect(sendButton.disabled).toBe(true);
+
+      // 3. Pokušaj klika ne sme da izvrši komandu
+      fireEvent.click(sendButton);
       expect(onCommand).not.toHaveBeenCalled();
     },
   );

@@ -13,13 +13,6 @@ const selectableThemes: Array<{
 }> = [
   { mode: 'dark', label: 'Dark' },
   { mode: 'light', label: 'Light' },
-  { mode: 'enterprise', label: 'Enterprise' },
-  { mode: 'nord', label: 'Nord' },
-  { mode: 'emerald', label: 'Emerald' },
-  { mode: 'amber', label: 'Amber' },
-  { mode: 'glass', label: 'Glass' },
-  { mode: 'cyberpunk', label: 'Cyberpunk' },
-  { mode: 'minimalist', label: 'Minimalist' },
 ];
 
 export function DynamicDeviceDashboard({
