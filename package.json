@@ -26,7 +26,8 @@
   },
   "scripts": {
     "build": "vite build && tsc --emitDeclarationOnly",
-    "test": "vitest run"
+    "test": "vitest run",
+    "performance:dashboard": "vitest run --config vitest.performance.config.ts"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",

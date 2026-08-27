@@ -1,0 +1,18 @@
+
+> device-dashboard-ui-plugin@1.0.0 performance:dashboard
+> vitest run --config vitest.performance.config.ts
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.11 [39m[90m/home/rmilica/uiplugin[39m
+
+[90mstdout[2m | src/performance/dashboardPerformance.performance.test.tsx[2m > [22m[2mlarge dashboard performance measurements[2m > [22m[2mmeasures initial generation and telemetry refresh separately
+[22m[39mDASHBOARD_PERFORMANCE_RESULT={"generatedAt":"2026-08-27T08:45:25.297Z","measurement":"React Profiler actualDuration","dashboardComponents":20,"warmupIterations":5,"initialDashboardGeneration":{"samples":30,"minimumMs":44.7095,"maximumMs":61.3576,"averageMs":52.0857,"medianMs":50.7605,"p95Ms":60.5761},"telemetryRefresh":{"samples":30,"minimumMs":4.3537,"maximumMs":11.2958,"averageMs":5.8133,"medianMs":4.8887,"p95Ms":11.1561}}
+
+ [32m✓[39m src/performance/dashboardPerformance.performance.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 4521[2mms[22m[39m
+     [33m[2m✓[22m[39m measures initial generation and telemetry refresh separately [33m 4520[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 10:45:19
+[2m   Duration [22m 5.89s[2m (transform 133ms, setup 0ms, import 467ms, tests 4.52s, environment 763ms)[22m
+

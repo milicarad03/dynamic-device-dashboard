@@ -9,7 +9,7 @@ describe('Dashboard Theme System', () => {
 
     const lightStyles = getThemeStyles('light');
     expect(lightStyles.isDark).toBe(false);
-    expect(lightStyles.primaryColor).toBe('#2563eb');
+    expect(lightStyles.primaryColor).toBe('#1d4ed8');
   });
 
   it('should fallback to dark theme for unknown theme modes', () => {

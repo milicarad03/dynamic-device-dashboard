@@ -121,7 +121,6 @@ export function CommandFormRenderer({
       );
     }
 
-    // Dodato da ne fali obican string input ukoliko se pojavi u šemi
     if (field.type === 'string' || !field.type) {
       return (
         <div key={path} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--theme-space-sm, 6px)' }}>

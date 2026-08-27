@@ -52,7 +52,6 @@ export interface ThemeStyles {
 }
 
 export const themes: Record<ThemeMode, ThemeStyles> = {
-  // 1. Classic Modern Dark (Tehnološki, balansiran)
   dark: {
     isDark: true,
     background: '#0b0f19',
@@ -78,33 +77,31 @@ export const themes: Record<ThemeMode, ThemeStyles> = {
     chartSettings: { strokeWidth: 2.5, tension: 0.4, gridOpacity: 0.06 },
   },
 
-  // 2. Clean Modern Light (Prostran i svetao)
   light: {
     isDark: false,
-    background: '#f8fafc',
+    background: '#f1f5f9',
     cardBackground: '#ffffff',
-    cardBorder: '1px solid #e2e8f0',
-    cardShadow: '0 4px 12px rgba(15, 23, 42, 0.03)',
-    cardHoverBg: '#f1f5f9',
+    cardBorder: '1px solid #cbd5e1',
+    cardShadow: '0 4px 16px rgba(15, 23, 42, 0.08)',
+    cardHoverBg: '#ffffff',
     backdropFilter: 'none',
     borderRadius: '12px',
-    textPrimary: '#0f172a',
-    textSecondary: '#475569',
-    textMuted: '#94a3b8',
-    inputBg: '#f8fafc',
-    inputBorder: '1px solid #cbd5e1',
-    inputColor: '#0f172a',
-    primaryColor: '#2563eb',
-    primaryHover: '#1d4ed8',
-    successColor: '#16a34a',
-    tableHeaderBg: '#f1f5f9',
+    textPrimary: '#020617',
+    textSecondary: '#1e293b',
+    textMuted: '#475569',
+    inputBg: '#ffffff',
+    inputBorder: '1px solid #64748b',
+    inputColor: '#020617',
+    primaryColor: '#1d4ed8',
+    primaryHover: '#1e40af',
+    successColor: '#15803d',
+    tableHeaderBg: '#e2e8f0',
     fontFamily: '"Inter", system-ui, -apple-system, sans-serif',
     spacing: { sm: '8px', md: '16px', lg: '24px' },
     buttonStyle: { padding: '9px 16px', textTransform: 'none', fontWeight: 600, borderRadius: '8px', color: '#ffffff' },
-    chartSettings: { strokeWidth: 2.5, tension: 0.4, gridOpacity: 0.1 },
+    chartSettings: { strokeWidth: 2.5, tension: 0.4, gridOpacity: 0.15 },
   },
 
-  // 3. B2B Enterprise (Ozbiljan, korporativan SaaS izgled)
   enterprise: {
     isDark: false,
     background: '#f4f7f9',
@@ -130,7 +127,6 @@ export const themes: Record<ThemeMode, ThemeStyles> = {
     chartSettings: { strokeWidth: 2, tension: 0.3, gridOpacity: 0.08 },
   },
 
-  // 4. Nord / Arctic (Skandinavski hladno plavi tonovi - tražen u dev alatima)
   nord: {
     isDark: true,
     background: '#2e3440',
@@ -156,7 +152,6 @@ export const themes: Record<ThemeMode, ThemeStyles> = {
     chartSettings: { strokeWidth: 2, tension: 0.2, gridOpacity: 0.08 },
   },
 
-  // 5. Emerald / FinTech (Luksuzno tamno zelena - idealna za finansije i energiju)
   emerald: {
     isDark: true,
     background: '#061a14',
@@ -182,7 +177,6 @@ export const themes: Record<ThemeMode, ThemeStyles> = {
     chartSettings: { strokeWidth: 2.5, tension: 0.4, gridOpacity: 0.1 },
   },
 
-  // 6. Amber / Luxe Gold (Zlatno-topli tamni mod za industrijske/premijum komandne table)
   amber: {
     isDark: true,
     background: '#18130c',
@@ -208,7 +202,6 @@ export const themes: Record<ThemeMode, ThemeStyles> = {
     chartSettings: { strokeWidth: 2.5, tension: 0.3, gridOpacity: 0.1 },
   },
 
-  // 7. Frosted Glass (Ultra-moderni Glassmorphism)
   glass: {
     isDark: true,
     background: 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%)',
@@ -234,7 +227,6 @@ export const themes: Record<ThemeMode, ThemeStyles> = {
     chartSettings: { strokeWidth: 3, tension: 0.45, gridOpacity: 0.05 },
   },
 
-  // 8. Cyberpunk / High-Tech Neon
   cyberpunk: {
     isDark: true,
     background: '#0a0314',
@@ -260,7 +252,6 @@ export const themes: Record<ThemeMode, ThemeStyles> = {
     chartSettings: { strokeWidth: 2, tension: 0.1, gridOpacity: 0.2 },
   },
 
-  // 9. Minimalist / Brutalism (Visoki kontrast, B&W)
   minimalist: {
     isDark: false,
     background: '#ffffff',

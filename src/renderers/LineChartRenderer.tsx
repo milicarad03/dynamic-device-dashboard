@@ -31,7 +31,6 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
   const styles = getThemeStyles(themeMode ?? stylePreset);
   const [selectedRange, setSelectedRange] = useState<TimeRangeOption>('ALL');
 
-  // Stanja za indeksni zoom
   const [zoomIndex, setZoomIndex] = useState<{ left: number; right: number } | null>(null);
   const [refAreaLeft, setRefAreaLeft] = useState<number | null>(null);
   const [refAreaRight, setRefAreaRight] = useState<number | null>(null);
@@ -39,7 +38,6 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
   const bindKey = item.bind;
   const currentValue = bindKey && telemetry && typeof telemetry === 'object' ? Number(telemetry[bindKey]) : undefined;
 
-  // 1. Parsiranje i filtriranje podataka po bindKey-u
   const parsedPoints = useMemo(() => {
     let rawHistory: any[] = [];
     if (Array.isArray(history)) {
@@ -53,12 +51,9 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
     }
 
     return rawHistory
-      // STROGO FILTRIRANJE: Zadržavamo samo zapise koji pripadaju ovom bindKey-u
       .filter((entry) => {
         if (!entry) return false;
-        // Ako je format niz [vrednost, timestamp] (tvoj powerDraw iz baze)
         if (Array.isArray(entry)) return entry.length >= 2;
-        // Ako je objekat sa parcijalnom telemetrijom, mora imati bindKey
         if (typeof entry === 'object' && bindKey) {
           return (entry as Record<string, unknown>)[bindKey] !== undefined;
         }
@@ -85,7 +80,6 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
       .sort((a, b) => (a.rawDate?.getTime() ?? 0) - (b.rawDate?.getTime() ?? 0));
   }, [history, bindKey, currentValue]);
 
-  // 2. Vremenski filteri (Preset dugmad)
   const filteredPoints = useMemo(() => {
     if (selectedRange === 'ALL' || parsedPoints.length === 0) return parsedPoints;
     const latestTime = parsedPoints[parsedPoints.length - 1].rawDate?.getTime() || 0;
@@ -94,7 +88,6 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
     return parsedPoints.filter((pt) => pt.rawDate && pt.rawDate.getTime() >= cutoff);
   }, [parsedPoints, selectedRange]);
 
-  // 3. Priprema podataka sa indeksom za zoom
   const chartData = useMemo(() => {
     return filteredPoints.map((pt, idx) => ({
       index: idx,
@@ -147,6 +140,7 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
           color: styles.textMuted,
           background: styles.cardBackground,
           fontSize: '13px',
+          fontFamily: styles.fontFamily,
         }}
       >
         No data
@@ -157,7 +151,6 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
   const gradientId = `grad-${item.id || bindKey}`;
   const isZoomed = zoomIndex !== null || selectedRange !== 'ALL';
 
-  // Izračunati podaci za prikaz zavise od opsega zumiranja
   const displayedData = zoomIndex
     ? chartData.slice(zoomIndex.left, zoomIndex.right + 1)
     : chartData;
@@ -167,12 +160,14 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
       width: '100%', height: '100%', padding: '16px', borderRadius: styles.borderRadius,
       background: styles.cardBackground, border: styles.cardBorder, color: styles.textPrimary,
       display: 'flex', flexDirection: 'column', boxSizing: 'border-box', overflow: 'hidden',
-      userSelect: 'none'
+      userSelect: 'none', fontFamily: styles.fontFamily
     }}>
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: '8px' }}>
         <div>
-          <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 600 }}>{item.title || bindKey}</h4>
+          <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: styles.textPrimary }}>
+            {item.title || bindKey}
+          </h4>
           <span style={{ fontSize: '11px', color: styles.textSecondary }}>
             Avg: {avgValue} {item.unit} {isZoomed && <span style={{ color: styles.primaryColor, marginLeft: '6px' }}>(Zoomed)</span>}
           </span>
@@ -212,7 +207,7 @@ export const LineChartRenderer: React.FC<DashboardRendererProps & { themeMode?: 
       <div style={{ flex: '1 1 0%', minHeight: 210, width: '100%' }}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart
-            data={displayedData} // Prosleđen prikaz za zoom!
+            data={displayedData}
             margin={{ top: 5, right: 10, left: -20, bottom: 0 }}
             onMouseDown={(e: any) => e && e.activeLabel !== undefined && setRefAreaLeft(Number(e.activeLabel))}
             onMouseMove={(e: any) => e && e.activeLabel !== undefined && refAreaLeft !== null && setRefAreaRight(Number(e.activeLabel))}
