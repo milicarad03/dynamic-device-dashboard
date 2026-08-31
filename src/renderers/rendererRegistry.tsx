@@ -48,6 +48,16 @@ export function registerDashboardRenderer(
   component: DashboardComponentType,
   renderer: BaseDashboardRenderer | ComponentType<DashboardRendererProps>,
 ): void {
+  rendererRegistry.set(
+    component,
+    createDashboardRenderer(component, renderer),
+  );
+}
+
+export function createDashboardRenderer(
+  component: DashboardComponentType,
+  renderer: BaseDashboardRenderer | ComponentType<DashboardRendererProps>,
+): BaseDashboardRenderer {
   if (!renderer) {
     throw new Error(`CUSTOM_RENDERER_ERROR: Renderer for "${component}" cannot be null or undefined.`);
   }
@@ -59,12 +69,9 @@ export function registerDashboardRenderer(
     if (typeof renderer.validate !== 'function') {
       throw new Error(`CUSTOM_RENDERER_ERROR: Strategy for "${component}" must implement a validate() method.`);
     }
-    rendererRegistry.set(component, renderer);
+    return renderer;
   } else if (typeof renderer === 'function' || typeof renderer === 'object') {
-    rendererRegistry.set(
-      component,
-      new FunctionalComponentRendererWrapper(component, renderer),
-    );
+    return new FunctionalComponentRendererWrapper(component, renderer);
   } else {
     throw new Error(`CUSTOM_RENDERER_ERROR: Invalid renderer provided for "${component}".`);
   }

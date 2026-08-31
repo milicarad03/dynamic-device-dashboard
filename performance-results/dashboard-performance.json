@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-08-31T09:59:26.790Z",
+  "measurement": "React Profiler actualDuration",
+  "dashboardComponents": 20,
+  "warmupIterations": 5,
+  "initialDashboardGeneration": {
+    "samples": 30,
+    "minimumMs": 44.5725,
+    "maximumMs": 126.8417,
+    "averageMs": 56.1471,
+    "medianMs": 48.5342,
+    "p95Ms": 84.1253
+  },
+  "telemetryRefresh": {
+    "samples": 30,
+    "minimumMs": 4.4585,
+    "maximumMs": 8.3463,
+    "averageMs": 5.1817,
+    "medianMs": 4.6771,
+    "p95Ms": 7.4675
+  }
+}

@@ -1,5 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { getDashboardRenderer, registerDashboardRenderer } from '../renderers/rendererRegistry';
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  createDashboardRenderer,
+  getDashboardRenderer,
+} from '../renderers/rendererRegistry';
 import type { DynamicDeviceDashboardProps } from '../types/dashboard.types';
 import { validateDashboardConfig } from '../validation/dashboardValidation';
 import { getThemeCssVariables, type ThemeMode } from '../theme/dashboardTheme';
@@ -34,12 +37,13 @@ export function DynamicDeviceDashboard({
     setThemeMode(stylePreset);
   }, [stylePreset]);
 
-  useEffect(() => {
-    if (customRenderers && Array.isArray(customRenderers)) {
-      customRenderers.forEach(({ type, renderer }) => {
-        registerDashboardRenderer(type, renderer);
-      });
-    }
+  const customRendererStrategies = useMemo(() => {
+    return new Map(
+      (customRenderers ?? []).map(({ type, renderer }) => [
+        type,
+        createDashboardRenderer(type, renderer),
+      ] as const),
+    );
   }, [customRenderers]);
 
   const validationError = validateDashboardConfig(config, {
@@ -110,7 +114,9 @@ export function DynamicDeviceDashboard({
                 }
               }
 
-              const rendererStrategy = getDashboardRenderer(item.component);
+              const rendererStrategy =
+                customRendererStrategies.get(item.component) ??
+                getDashboardRenderer(item.component);
               const colSpan = Math.min(Math.max(item.colSpan ?? 1, 1), section.columns);
               const itemStyle = { gridColumn: `span ${colSpan}` };
 

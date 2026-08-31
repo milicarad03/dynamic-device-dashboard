@@ -27,7 +27,7 @@
   "scripts": {
     "build": "vite build && tsc --emitDeclarationOnly",
     "test": "vitest run",
-    "performance:dashboard": "vitest run --config vitest.performance.config.ts"
+    "performance:dashboard": "mkdir -p performance-results && node -e \"const {execSync}=require('child_process'); try { const out = execSync('NO_COLOR=true vitest run --config vitest.performance.config.ts', {encoding:'utf8'}); console.log(out); const match = out.match(/DASHBOARD_PERFORMANCE_RESULT=({[\\s\\S]*})/); if(match) require('fs').writeFileSync('performance-results/dashboard-performance.json', match[1]); } catch(e) { console.log(e.stdout); process.exit(1); }\""
   },
   "devDependencies": {
     "@types/react": "^19.2.18",

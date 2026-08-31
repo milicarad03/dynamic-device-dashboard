@@ -9,8 +9,6 @@ export function TableRenderer({
   themeMode,
 }: DashboardRendererProps & { themeMode?: ThemeMode }) {
   const styles = getThemeStyles(themeMode ?? stylePreset);
-
-  // Normalizacija podataka
   const directArray = item.bind ? telemetry?.[item.bind] : undefined;
   const isTupleArray =
     Array.isArray(directArray) && directArray.every((entry) => Array.isArray(entry) && entry.length >= 2);
